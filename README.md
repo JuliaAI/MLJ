@@ -30,7 +30,6 @@ Almost content (eg, text or images) on the website could be modified by updating
 ├── ModelsPage.yaml            # Models page Data
 ├── EcosystemPage.yaml         # Ecosystems page Data
 ├── ContributingPage.md        # Contributing page Data
-├── ContributingPage.yaml      # Other Contributing page Data (eg, bucket list)
 ├── AboutPage.md               # About page Data
 ├── AboutPage.yaml             # Other About page Data (eg, feedback form)
 └── Footer.yaml                # Footer Data
