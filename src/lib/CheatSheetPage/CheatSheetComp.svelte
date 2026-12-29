@@ -137,6 +137,10 @@
 		:global(li) {
 			margin-left: 2rem;
 		}
+		:global(img) {
+			max-width: 100%;
+			height: auto;
+		}
 
 		:global(h1) {
 			font-family: 'Poppins';
