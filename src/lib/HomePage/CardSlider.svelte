@@ -1,11 +1,13 @@
 <script lang="ts">
 	export let orgs: any[] = [];
 
-	// repeat orgs twice
+	// Show the logos three times over; the strip scrolls by one full set and
+	// then restarts, so the loop is seamless for any number of partners.
+	const count = orgs.length;
 	orgs = [...orgs, ...orgs, ...orgs];
 </script>
 
-<div class="slider">
+<div class="slider" style="--count: {count}">
 	<div class="slide-track">
 		{#each orgs as org}
 			<button class="slide" on:click={() => window.open(org['link'], '_blank')}>
@@ -21,7 +23,8 @@
 		height: 150px;
 	}
 
-	$animationSpeed: 30s;
+	// One slide's footprint: its width plus left and right margins.
+	$slideStep: calc(150px + 3rem);
 
 	// Animation
 	@keyframes scroll {
@@ -29,7 +32,7 @@
 			transform: translateX(0);
 		}
 		100% {
-			transform: translateX(calc(-250px * 7));
+			transform: translateX(calc(-1 * #{$slideStep} * var(--count)));
 		}
 	}
 
@@ -67,12 +70,13 @@
 		}
 
 		.slide-track {
-			animation: scroll $animationSpeed linear infinite;
+			animation: scroll calc(3.4s * var(--count)) linear infinite; // same pace as before
 			display: flex;
-			width: calc(250px * 14);
+			width: calc(#{$slideStep} * var(--count) * 3);
 		}
 
 		.slide {
+			flex-shrink: 0;
 			height: 150px;
 			width: 150px;
 			margin: 0rem 1.5rem;
