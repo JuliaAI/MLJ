@@ -3,7 +3,7 @@
 	import { onMount } from 'svelte';
 	import { fetchIssues } from './helpers';
 	// Components
-	import SvelteMarkdown from 'svelte-markdown';
+	import MarkdownIt from 'markdown-it';
 	import FaAngleDown from 'svelte-icons/fa/FaAngleDown.svelte';
 	import FaAngleRight from 'svelte-icons/fa/FaAngleRight.svelte';
 	import snarkdown from 'snarkdown';
@@ -11,6 +11,11 @@
 	import YAML from 'yaml';
 	import ContributingPageMD from '../../data/ContributingPage.md?raw';
 	import contributingPageYaml from '../../data/ContributingPage.yaml?raw';
+
+	// Issue bodies are written by GitHub users, so render them with raw HTML
+	// disabled; markdown-it also refuses javascript:, vbscript:, file: and
+	// non-image data: link targets.
+	const md = new MarkdownIt({ html: false });
 
 	// 1. Load the contributing data and extract the issues link
 	let contributingData = YAML.parse(contributingPageYaml);
@@ -57,7 +62,7 @@
 		<!-- Issue body -->
 		{#if expandedIndex === index}
 			<div style="width: 95%; margin: auto;">
-				<SvelteMarkdown source={issue.body || 'No detailed description provided.'} />
+				{@html md.render(issue.body || 'No detailed description provided.')}
 				<button class="contribute-button"
 					><a
 						style="color: white; text-decoration: none; font-family: Poppins; font-weight: 600;"
