@@ -194,7 +194,7 @@ another category, such as "Missing Value Imputation" or "Dimension Reduction".
 
 - [BernoulliNBClassifier (MLJScikitLearnInterface.jl)](@ref BernoulliNBClassifier_MLJScikitLearnInterface)
 
-- [BinaryThresholdPredictor (MLJModels.jl)](@ref BinaryThresholdPredictor_MLJModels)
+- [BinaryThresholdPredictor (MLJWrappers.jl)](@ref BinaryThresholdPredictor_MLJWrappers)
 
 - [CatBoostClassifier (CatBoost.jl)](@ref CatBoostClassifier_CatBoost)
 
@@ -467,13 +467,13 @@ another category, such as "Missing Value Imputation" or "Dimension Reduction".
 
 - [RandomForestRegressor (MLJScikitLearnInterface.jl)](@ref RandomForestRegressor_MLJScikitLearnInterface)
 
-- [Stack (MLJBase.jl)](@ref Stack_MLJBase)
-
 - [XGBoostClassifier (XGBoost.jl/MLJXGBoostInterface.jl)](@ref XGBoostClassifier_XGBoost)
 
 - [XGBoostCount (XGBoost.jl/MLJXGBoostInterface.jl)](@ref XGBoostCount_XGBoost)
 
 - [XGBoostRegressor (XGBoost.jl/MLJXGBoostInterface.jl)](@ref XGBoostRegressor_XGBoost)
+
+- [stack_constructor (MLJBase.jl)](@ref stack_constructor_MLJBase)
 
 ##  Clustering
 - [AffinityPropagation (Clustering.jl/MLJClusteringInterface.jl)](@ref AffinityPropagation_Clustering)
@@ -669,7 +669,7 @@ another category, such as "Missing Value Imputation" or "Dimension Reduction".
 
 - [BalancedModel (MLJBalancing.jl)](@ref BalancedModel_MLJBalancing)
 
-- [BinaryThresholdPredictor (MLJModels.jl)](@ref BinaryThresholdPredictor_MLJModels)
+- [BinaryThresholdPredictor (MLJWrappers.jl)](@ref BinaryThresholdPredictor_MLJWrappers)
 
 - [EnsembleModel (MLJEnsembles.jl)](@ref EnsembleModel_MLJEnsembles)
 
@@ -685,13 +685,13 @@ another category, such as "Missing Value Imputation" or "Dimension Reduction".
 
 - [Resampler (MLJBase.jl)](@ref Resampler_MLJBase)
 
-- [Stack (MLJBase.jl)](@ref Stack_MLJBase)
-
 - [TransformedTargetModel (MLJBase.jl)](@ref TransformedTargetModel_MLJBase)
 
 - [Transformer (MLJWrappers.jl)](@ref Transformer_MLJWrappers)
 
 - [TunedModel (MLJTuning.jl)](@ref TunedModel_MLJTuning)
+
+- [stack_constructor (MLJBase.jl)](@ref stack_constructor_MLJBase)
 
 ##  Class Imbalance
 - [BalancedBaggingClassifier (MLJBalancing.jl)](@ref BalancedBaggingClassifier_MLJBalancing)
@@ -756,6 +756,8 @@ another category, such as "Missing Value Imputation" or "Dimension Reduction".
 - [FeatureSelector (FeatureSelection.jl)](@ref FeatureSelector_FeatureSelection)
 
 - [InteractionTransformer (MLJTransforms.jl)](@ref InteractionTransformer_MLJTransforms)
+
+- [PolynomialTransformer (MLJTransforms.jl)](@ref PolynomialTransformer_MLJTransforms)
 
 - [RecursiveFeatureElimination (FeatureSelection.jl)](@ref RecursiveFeatureElimination_FeatureSelection)
 
